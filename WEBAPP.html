@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DC Superhero Matcher</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: clamp(1.5rem, 4vw, 2rem);
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle at 23px 31px, #eaf7ff80 0 1px, transparent 2px) 0 0 / 113px 97px,
+                radial-gradient(circle at 79px 68px, #c4e5ff66 0 1px, transparent 2px) 0 0 / 157px 131px,
+                radial-gradient(ellipse at 50% 100%, #345473, transparent 70%),
+                linear-gradient(160deg, #101a30, #1c304b) #16213a;
+            color: #19243a;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+
+        .holiday-lights {
+            position: fixed;
+            inset: 4px;
+            z-index: 1;
+            pointer-events: none;
+            border: 2px solid #395d50;
+            border-radius: 8px;
+        }
+
+        .holiday-lights::before,
+        .holiday-lights::after {
+            content: "";
+            position: absolute;
+        }
+
+        .holiday-lights::before {
+            inset: -2px 8px;
+            background-image:
+                radial-gradient(ellipse 4px 7px at 12px 8px, #fff2f3 0%, #ff5d74 45%, transparent 100%),
+                radial-gradient(ellipse 4px 7px at 41px 8px, #fff8d4 0%, #ffc950 45%, transparent 100%),
+                radial-gradient(ellipse 4px 7px at 70px 8px, #e2ffeb 0%, #43e58c 45%, transparent 100%),
+                radial-gradient(ellipse 4px 7px at 99px 8px, #e1f6ff 0%, #68caff 45%, transparent 100%);
+            background-size: 116px 16px;
+            background-repeat: repeat-x;
+        }
+
+        .holiday-lights::after {
+            inset: 14px -2px;
+            background-image:
+                radial-gradient(ellipse 7px 4px at 8px 12px, #e1f6ff 0%, #68caff 45%, transparent 100%),
+                radial-gradient(ellipse 7px 4px at 8px 41px, #ffedf0 0%, #ff5d74 45%, transparent 100%),
+                radial-gradient(ellipse 7px 4px at 8px 70px, #e2ffeb 0%, #43e58c 45%, transparent 100%),
+                radial-gradient(ellipse 7px 4px at 8px 99px, #fff8d4 0%, #ffc950 45%, transparent 100%);
+            background-size: 16px 116px;
+            background-repeat: repeat-y;
+        }
+
+        .holiday-lights.opposite { border-color: transparent; }
+        .holiday-lights.opposite::before { background-position: bottom; }
+        .holiday-lights.opposite::after { background-position: right; }
+
+        .app-layout {
+            display: grid;
+            justify-items: center;
+            align-items: center;
+            gap: 1.5rem;
+            width: min(100%, 64rem);
+        }
+
+        #hero-art {
+            width: min(100%, 30rem, 72vh);
+            aspect-ratio: 3 / 4;
+            background: var(--hero-image) center / contain no-repeat;
+        }
+
+        @media (min-width: 56rem) {
+            .app-layout.has-hero {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            #hero-art { grid-area: 1 / 1; }
+        }
+
+        main {
+            width: min(100%, 32rem);
+            padding: clamp(1.25rem, 5vw, 2.5rem);
+            border: 3px solid #19243a;
+            border-radius: 1rem;
+            background: #fff6e9;
+            box-shadow: 0.35rem 0.35rem #ef8ea2;
+        }
+
+        h1 {
+            margin: 0 0 1.5rem;
+            font: bold clamp(2rem, 7vw, 3.5rem)/1.05 Georgia, serif;
+        }
+
+        form {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        label { font-weight: 700; }
+
+        select, button {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #19243a;
+            border-radius: 0.5rem;
+            color: inherit;
+            font: inherit;
+        }
+
+        select { background: white; }
+
+        button {
+            margin-top: 0.5rem;
+            background: #ffd56b;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover { background: #ffc844; }
+        :focus-visible { outline: 3px solid #5536b0; outline-offset: 3px; }
+
+        #result.has-match {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-left: 4px solid #5536b0;
+            border-radius: 0.5rem;
+            background: #ede5ff;
+        }
+
+        #result h2 { margin: 0; }
+        #result p { margin: 0.25rem 0 0; }
+        nav { margin-top: 1.5rem; }
+        a { color: #48308d; }
+    </style>
+</head>
+<body>
+    <div class="holiday-lights" aria-hidden="true"></div>
+    <div class="holiday-lights opposite" aria-hidden="true"></div>
+    <div class="app-layout">
+        <main>
+            <h1>DC Superhero Matcher</h1>
+    
+            <form id="matcher">
+                <label for="flavor">What’s your favorite ice cream flavor?</label>
+                <select id="flavor" required>
+                    <option value="">Choose a flavor</option>
+                </select>
+                <button type="submit">Find my superhero</button>
+            </form>
+    
+            <div id="result" role="status" aria-atomic="true"></div>
+            <nav><a href="fromscratch.html">Back to From Scratch</a></nav>
+        </main>
+        <div id="hero-art" aria-hidden="true" hidden></div>
+    </div>
+
+    <script>
+        const matches = new Map([
+            ['Vanilla', ['Superman', 'A dependable classic. You show up when people need you, and you keep things simple.']],
+            ['Chocolate', ['Batman', 'You like bold flavors and a little mystery. You’d feel right at home in Gotham.']],
+            ['Strawberry', ['Wonder Woman', 'Bright and bold, you bring warmth and courage wherever you go.']],
+            ['Mint chocolate chip', ['Green Lantern', 'A green scoop with a sharp edge. You bring fresh ideas and the willpower to see them through.']],
+            ['Cookie dough', ['The Flash', 'You’re quick to have fun and always ready to grab one more bite.']],
+            ['Cookies and cream', ['Cyborg', 'You see how different pieces can come together to make something better.']],
+            ['Salted caramel', ['Aquaman', 'A little sea salt goes a long way. You’re easygoing until it’s time to make waves.']],
+            ['Rocky road', ['Supergirl', 'You can handle a few bumps in the road and still keep your sense of adventure.']],
+            ['Coffee', ['Batgirl', 'You’ve got energy to spare and the focus to follow a clue late into the night.']],
+            ['Pistachio', ['Martian Manhunter', 'You have an understated style that stands out once people get to know you.']]
+        ]);
+
+        const form = document.querySelector('#matcher');
+        const flavor = document.querySelector('#flavor');
+        const result = document.querySelector('#result');
+        const layout = document.querySelector('.app-layout');
+        const heroArt = document.querySelector('#hero-art');
+        const heroImages = {
+            Superman: '644-superman.jpg',
+            Batman: '70-batman.jpg',
+            'Wonder Woman': '720-wonder-woman.jpg',
+            'Green Lantern': '306-hal-jordan.jpg',
+            'The Flash': '263-flash.jpg',
+            Cyborg: '194-cyborg.jpg',
+            Aquaman: '38-aquaman.jpg',
+            Supergirl: '643-supergirl.jpg',
+            Batgirl: '63-batgirl.jpg',
+            'Martian Manhunter': '432-martian-manhunter.jpg'
+        };
+
+        for (const name of matches.keys()) {
+            flavor.add(new Option(name, name));
+        }
+
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+
+            const [hero, reason] = matches.get(flavor.value);
+            const heading = document.createElement('h2');
+            const description = document.createElement('p');
+
+            heading.textContent = `Your match is ${hero}!`;
+            description.textContent = reason;
+            result.replaceChildren(heading, description);
+            result.classList.add('has-match');
+            heroArt.style.setProperty('--hero-image', `url("assets/img/heroes/${heroImages[hero]}")`);
+            heroArt.hidden = false;
+            layout.classList.add('has-hero');
+        });
+
+        flavor.addEventListener('change', () => {
+            result.replaceChildren();
+            result.classList.remove('has-match');
+            heroArt.hidden = true;
+            heroArt.style.removeProperty('--hero-image');
+            layout.classList.remove('has-hero');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art as a Hobby</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body id="top">
+    <nav class="site-nav" aria-label="Site navigation">
+        <div class="nav-links">
+            <a href="index.html">Resume</a>
+            <a href="WEBAPP.html">DC Superhero Matcher</a>
+            <a href="#artwork">Jump to Artwork</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Art as a Hobby</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>How I Got Started</h2>
+            <p>I started doodling out of boredom at high school and started studying it independently in college.</p>
+        </section>
+
+        <section>
+            <h2>What I Like to Create</h2>
+            <ol>
+                <li>
+                    My favorite medium is mechanical pencils.
+                    <ul>
+                        <li>0.5 mm lead that allows for smaller details</li>
+                        <li>Gives me a base layer to ink a smoother piece</li>
+                    </ul>
+                </li>
+                <li>
+                    I enjoy drawing characters from fiction.
+                    <ul>
+                        <li>It's a fun memory exercise that allows you to show what fundamentals you have learned.</li>
+                        <li>Drawing established characters also gives you the freedom to make aesthetic changes.</li>
+                    </ul>
+                </li>
+                <li>I've learned a lot from comic artist David Finch on YouTube.</li>
+            </ol>
+            <div class="video-container">
+                <iframe class="art-video"
+                    src="https://www.youtube.com/embed/O-_0BPWX6jI?start=1477"
+                    title="YouTube video"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="artwork">A Piece I’m Proud Of</h2>
+            <div class="artwork-container">
+                <figure class="featured-art">
+                    <img src="assets/img/mandalorian-and-grogu.jpeg"
+                        alt="Black-and-white drawing of the armored Mandalorian holding Grogu in a desert town"
+                        width="2762" height="3515" loading="lazy">
+                    <figcaption>The Mandalorian and Grogu</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>What I Want to Try Next</h2>
+            <p>I want to attempt to make my own zombie comic strip in a series of different styles and themes.</p>
+        </section>
+
+        <section aria-labelledby="tableau-heading">
+            <h2 id="tableau-heading">Explore MoMA’s Collection</h2>
+            <tableau-viz class="art-dashboard"
+                src="https://public.tableau.com/views/MuseumofModernArtCollection_15892909730050/MuseumofModernArtCollection"
+                width="100%" height="760" toolbar="bottom" hide-tabs
+                aria-labelledby="tableau-heading"></tableau-viz>
+            <p><a href="https://public.tableau.com/views/MuseumofModernArtCollection_15892909730050/MuseumofModernArtCollection">Open the dashboard on Tableau Public</a></p>
+        </section>
+    </main>
+    <footer>
+        <p><a href="#top">Back to top</a></p>
+    </footer>
+</body>
+</html>

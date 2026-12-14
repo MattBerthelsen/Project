@@ -1,0 +1,144 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: linear-gradient(155deg, #f8f1e7, #eee4d7);
+}
+
+body {
+    max-width: 50rem;
+    margin: 0 auto;
+    padding: 1.5rem clamp(1rem, 5vw, 3rem) 3rem;
+    color: #2d2723;
+    font: 1rem/1.65 system-ui, sans-serif;
+}
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 0.625rem;
+    border: 1px solid #e1cdc0;
+    border-radius: 0.875rem;
+    background: #fffbf6;
+    box-shadow: 0 0.25rem 0.75rem #54362412;
+}
+
+#artwork {
+    scroll-margin-top: 7rem;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.375rem 0.625rem;
+    text-align: center;
+}
+
+a {
+    color: #80352e;
+    text-underline-offset: 0.2em;
+}
+
+.nav-links a {
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+    background: #f1e3d6;
+}
+
+header {
+    margin: clamp(2rem, 6vw, 4rem) 0 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #bd8d79;
+    text-align: center;
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+    line-height: 1.15;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+}
+
+section {
+    margin-top: 1rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid #e1cdc0;
+    border-radius: 0.75rem;
+    background: #fffbf6;
+    box-shadow: 0 0.35rem 1rem #5436240d;
+}
+
+section h2 {
+    margin-top: 0;
+    color: #593b30;
+}
+
+section :last-child {
+    margin-bottom: 0;
+}
+
+main img {
+    max-width: 100%;
+    height: auto;
+}
+
+.artwork-container {
+    max-width: 32rem;
+    margin: 1rem auto 0;
+}
+
+.featured-art {
+    margin: 0;
+    padding: clamp(0.5rem, 2vw, 1rem);
+    border: 1px solid #e1cdc0;
+    border-radius: 0.5rem;
+    background: #f6eee3;
+    box-shadow: 0 0.4rem 1rem rgba(45, 39, 35, 0.1);
+}
+
+.featured-art img {
+    display: block;
+    width: 100%;
+}
+
+.featured-art figcaption {
+    margin-top: 0.75rem;
+    text-align: center;
+    font: italic 1.125rem Georgia, serif;
+}
+
+.video-container {
+    max-width: 40rem;
+    margin: 1.25rem auto 0;
+}
+
+.art-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 0.5rem;
+}
+
+.art-dashboard {
+    display: block;
+    max-width: 100%;
+    background: #fff;
+}
+
+.art-dashboard + p,
+footer {
+    text-align: center;
+}
